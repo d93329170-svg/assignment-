@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDORA | Your Space, Your Pace</title>
+
+<style>
+:root {
+    --accent: #A78BCA;
+    --bg: #ffffff;
+    --surface: #f7f7f7;
+    --text: #171717;
+    --muted: #777777;
+    --border: #e8e8e8;
+}
+
+body.dark {
+    --bg: #171717;
+    --surface: #242424;
+    --text: #ffffff;
+    --muted: #b0b0b0;
+    --border: #383838;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    padding: 30px 20px;
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 45px;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+nav button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+nav button:hover,
+nav button.active {
+    background: var(--accent);
+    color: #171717;
+}
+
+/* MAIN */
+
+main {
+    margin-left: 245px;
+    padding: 35px 5%;
+    width: calc(100% - 245px);
+    max-width: 1500px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* HOME */
+
+.hero {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 45px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+}
+
+.hero small {
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.primary {
+    background: var(--accent);
+    color: #171717;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.emoji {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+/* FORMS */
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    margin: 10px 0;
+    outline-color: var(--accent);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.section-box {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.task input {
+    width: auto;
+    accent-color: var(--accent);
+}
+
+.task span {
+    flex: 1;
+}
+
+.task.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.delete {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #d46c6c;
+    font-size: 18px;
+}
+
+/* TIMER */
+
+.timer {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.clock {
+    font-size: 75px;
+    font-weight: bold;
+    margin: 35px 0;
+    letter-spacing: 3px;
+}
+
+.timer button {
+    margin: 7px;
+}
+
+/* COLORS */
+
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.color {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    cursor: pointer;
+}
+
+.tip {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.tip p {
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+footer {
+    margin-top: 65px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 15px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .tagline, .nav-title {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 15px;
+    }
+
+    nav button {
+        width: auto;
+        margin: 0;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    main {
+        margin: 0;
+        width: 100%;
+        padding: 25px 18px;
+    }
+
+    .topbar {
+        margin-bottom: 35px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">STUDORA.</div>
+    <div class="tagline">YOUR SPACE. YOUR PACE.</div>
+
+    <div class="nav-title">MENU</div>
+
+    <nav>
+        <button class="active" onclick="showPage('home',this)">⌂ Home</button>
+        <button onclick="showPage('planner',this)">▤ Study Planner</button>
+        <button onclick="showPage('notes',this)">✎ My Notes</button>
+        <button onclick="showPage('tips',this)">✧ Study Tips</button>
+        <button onclick="showPage('focus',this)">◷ Focus Room</button>
+        <button onclick="showPage('settings',this)">⚙ Settings</button>
+    </nav>
+
+</aside>
+
+<main>
+
+<div class="topbar">
+    <p id="date"></p>
+
+    <div class="top-actions">
+        <button class="icon-btn" onclick="toggleTheme()">◐ Theme</button>
+    </div>
+</div>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <small>WELCOME TO YOUR PERSONAL SPACE</small>
+
+        <h2>Hello, Student. ✨</h2>
+
+        <p>
+            Every small step brings you closer to your goals.
+            Organise your studies, stay focused and make
+            every day count.
+        </p>
+
+        <button class="primary"
+        onclick="showPage('planner',document.querySelectorAll('nav button')[1])">
+            Start planning →
+        </button>
+    </div>
+
+    <h2>Your Study Space</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>Study Planner</h3>
+            <p>Organise your homework and daily tasks.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>My Notes</h3>
+            <p>Write down your ideas and important information.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⏳</div>
+            <h3>Focus Room</h3>
+            <p>Use a timer to make your study sessions productive.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌱</div>
+            <h3>Study Tips</h3>
+            <p>Discover simple ways to improve your learning.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PLANNER -->
+
+<section id="planner" class="page">
+
+    <h1>Study Planner.</h1>
+
+    <p class="subtitle">
+        Plan your work. Complete your goals. Stay organised.
+    </p>
+
+    <div class="section-box">
+
+        <h3>Add a new task</h3>
+
+        <input id="taskInput" placeholder="What do you need to do?">
+
+        <button class="primary" onclick="addTask()">
+            + Add Task
+        </button>
+
+    </div>
+
+    <div class="section-box">
+        <h3>My Tasks</h3>
+        <div id="taskList"></div>
+    </div>
+
+</section>
+
+<!-- NOTES -->
+
+<section id="notes" class="page">
+
+    <h1>My Notes.</h1>
+
+    <p class="subtitle">
+        Your thoughts, ideas and important information in one place.
+    </p>
+
+    <div class="section-box">
+
+        <h3>Write your notes</h3>
+
+        <textarea id="noteInput"
+        placeholder="Start writing your notes here..."></textarea>
+
+        <button class="primary" onclick="saveNotes()">
+            Save Notes
+        </button>
+
+        <p id="noteMessage" style="margin-top:15px;color:var(--muted)"></p>
+
+    </div>
+
+</section>
+
+<!-- TIPS -->
+
+<section id="tips" class="page">
+
+    <h1>Study Tips.</h1>
+
+    <p class="subtitle">
+        Small habits can make learning easier and more enjoyable.
+    </p>
+
+    <div class="section-box">
+
+        <div class="tip">
+            <h3>01. Make a study plan</h3>
+            <p>Write down your tasks and decide what you want to finish first.</p>
+        </div>
+
+        <div class="tip">
+            <h3>02. Take regular breaks</h3>
+            <p>Short breaks can help you feel refreshed during study sessions.</p>
+        </div>
+
+        <div class="tip">
+            <h3>03. Keep your workspace organised</h3>
+            <p>A tidy space can help you find your materials more easily.</p>
+        </div>
+
+        <div class="tip">
+            <h3>04. Review your lessons</h3>
+            <p>Spend a little time reviewing what you learned.</p>
+        </div>
+
+        <div class="tip">
+            <h3>05. Get enough sleep</h3>
+            <p>Rest is important for memory, learning and concentration.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOCUS ROOM -->
+
+<section id="focus" class="page">
+
+    <h1>Focus Room.</h1>
+
+    <p class="subtitle">
+        Give yourself time to concentrate on one task.
+    </p>
+
+    <div class="section-box timer">
+
+        <h3>FOCUS TIMER</h3>
+
+        <div class="clock" id="clock">25:00</div>
+
+        <button class="primary" onclick="startTimer()">Start</button>
+
+        <button class="icon-btn" onclick="pauseTimer()">Pause</button>
+
+        <button class="icon-btn" onclick="resetTimer()">Reset</button>
+
+        <p style="margin-top:25px;color:var(--muted)">
+            Focus on one thing at a time. You've got this!
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+    <h1>Personalisation.</h1>
+
+    <p class="subtitle">
+        Make STUDORA feel like your own space.
+    </p>
+
+    <div class="section-box">
+
+        <h3>Choose your accent colour</h3>
+
+        <p style="color:var(--muted);margin-top:10px">
+            Select the colour you like most.
+        </p>
+
+        <div class="color-options">
+
+            <button class="color" style="background:#A78BCA"
+            onclick="changeColor('#A78BCA')" aria-label="Lavender"></button>
+
+            <button class="color" style="background:#79BCE8"
+            onclick="changeColor('#79BCE8')" aria-label="Blue"></button>
+
+            <button class="color" style="background:#83A98D"
+            onclick="changeColor('#83A98D')" aria-label="Green"></button>
+
+            <button class="color" style="background:#D88FA5"
+            onclick="changeColor('#D88FA5')" aria-label="Rose"></button>
+
+            <button class="color" style="background:#E8A77F"
+            onclick="changeColor('#E8A77F')" aria-label="Peach"></button>
+
+            <button class="color" style="background:#D8B94E"
+            onclick="changeColor('#D8B94E')" aria-label="Yellow"></button>
+
+        </div>
+
+    </div>
+
+    <div class="section-box">
+
+        <h3>Appearance</h3>
+
+        <p style="color:var(--muted);margin-top:10px">
+            Switch between light and dark mode.
+        </p>
+
+        <button class="primary" onclick="toggleTheme()">
+            Change Theme
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>STUDORA. | YOUR SPACE. YOUR PACE. YOUR FUTURE.</p>
+    <p style="margin-top:8px">Created with HTML, CSS and JavaScript.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+
+// DATE
+
+document.getElementById("date").textContent =
+    new Date().toLocaleDateString("en-US", {
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+    });
+
+// NAVIGATION
+
+function showPage(page,button) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+}
+
+// THEME
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "studoraTheme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+// COLOUR
+
+function changeColor(color) {
+
+    document.documentElement.style.setProperty("--accent",color);
+
+    localStorage.setItem("studoraColor",color);
+}
+
+// RESTORE SETTINGS
+
+const savedTheme = localStorage.getItem("studoraTheme");
+if(savedTheme === "dark") {
+    document.body.classList.add("dark");
+}
+
+const savedColor = localStorage.getItem("studoraColor");
+if(savedColor) {
+    changeColor(savedColor);
+}
+
+// TASK PLANNER
+
+let tasks = JSON.parse(localStorage.getItem("studoraTasks") || "[]");
+
+function displayTasks() {
+
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    if(tasks.length === 0) {
+        list.innerHTML = "<p style='color:var(--muted);padding:15px'>No tasks yet. Add your first task!</p>";
+    }
+
+    tasks.forEach((task,index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "task" + (task.done ? " done" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+
+        checkbox.addEventListener("change",() => {
+            tasks[index].done = checkbox.checked;
+            saveTasks();
+        });
+
+        const label = document.createElement("span");
+        label.textContent = task.text;
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label","Delete task");
+
+        remove.addEventListener("click",() => {
+            tasks.splice(index,1);
+            saveTasks();
+        });
+
+        item.append(checkbox,label,remove);
+        list.appendChild(item);
+
+    });
+
+}
+
+function addTask() {
+
+    const input = document.getElementById("taskInput");
+    const value = input.value.trim();
+
+    if(value === "") {
+        alert("Please write a task first!");
+        return;
+    }
+
+    tasks.push({text:value,done:false});
+
+    input.value = "";
+
+    saveTasks();
+
+}
+
+function saveTasks() {
+
+    localStorage.setItem("studoraTasks",JSON.stringify(tasks));
+
+    displayTasks();
+
+}
+
+displayTasks();
+
+// NOTES
+
+const noteInput = document.getElementById("noteInput");
+
+noteInput.value = localStorage.getItem("studoraNotes") || "";
+
+function saveNotes() {
+
+    localStorage.setItem("studoraNotes",noteInput.value);
+
+    document.getElementById("noteMessage").textContent =
+        "Your notes have been saved successfully! ✓";
+
+}
+
+// FOCUS TIMER
+
+let seconds = 25 * 60;
+let timer = null;
+
+function updateClock() {
+
+    const minutes = Math.floor(seconds / 60);
+    const remaining = seconds % 60;
+
+    document.getElementById("clock").textContent =
+        String(minutes).padStart(2,"0") + ":" +
+        String(remaining).padStart(2,"0");
+
+}
+
+function startTimer() {
+
+    if(timer !== null) return;
+
+    if(seconds === 0) seconds = 25 * 60;
+
+    timer = setInterval(() => {
+
+        if(seconds > 0) {
+            seconds--;
+            updateClock();
+        } else {
+            pauseTimer();
+            alert("Focus session complete! Time for a break.");
+        }
+
+    },1000);
+
+}
+
+function pauseTimer() {
+
+    clearInterval(timer);
+    timer = null;
+
+}
+
+function resetTimer() {
+
+    pauseTimer();
+    seconds = 25 * 60;
+    updateClock();
+
+}
+
+updateClock();
+
+</script>
+
+</body>
+</html>
